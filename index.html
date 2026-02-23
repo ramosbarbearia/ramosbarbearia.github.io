@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Barbearia Ramos | Premium</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- =====================
+         ESTILO GERAL DO SITE
+         ===================== -->
+    <style>
+        /* RESET BÁSICO */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #050505;
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #d4af37; /* dourado */
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+
+        /* =====================
+           TOPO / HERO
+           ===================== */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 100px;
+        }
+
+        /* HOVER ELEGANTE - LOGO */
+        .hero img {
+            max-width: 500px;
+            width: 100%;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .hero img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 35px rgba(212,175,55,0.45);
+        }
+        .hero p {
+            margin-top: 30px;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #ddd;
+        }
+
+        /* =====================
+           BOTÃO WHATSAPP FLUTUANTE
+           ===================== */
+        .whatsapp {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background-color: #25d366;
+            color: #fff;
+            padding: 15px 18px;
+            border-radius: 50px;
+            font-weight: bold;
+            z-index: 999;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        .whatsapp:hover {
+            background-color: #1ebe5d;
+        }
+
+        /* =====================
+           CARDS PADRÃO
+           ===================== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: #000000;
+            border: 2px solid #d4af37;
+            padding: 20px;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(212,175,55,0.4);
+        }
+
+        /* =====================
+           AGENDAMENTO
+           ===================== */
+        .agendamento {
+            background-color: #111;
+            border: 2px solid #d4af37;
+            padding: 30px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .agendamento select,
+        .agendamento input,
+        .agendamento button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .agendamento button {
+            background-color: #d4af37;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .agendamento button:hover {
+            background-color: #b8962e;
+        }
+
+        /* =====================
+           FEEDBACKS - ESTEIRA
+           ===================== */
+        .feedback-container {
+            overflow: hidden;
+            border-top: 2px solid #d4af37;
+            border-bottom: 2px solid #d4af37;
+            padding: 20px 0;
+        }
+
+        .feedback-track {
+            display: flex;
+            gap: 40px;
+            animation: scroll 15s linear infinite;
+        }
+
+        .feedback {
+            min-width: 300px;
+            background-color: #111;
+            padding: 20px;
+            border-left: 4px solid #d4af37;
+        }
+
+        .feedback-container:hover .feedback-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* =====================
+           DONO
+           ===================== */
+           
+        /* ===== SEÇÃO DONO (CENTRALIZADO) ===== */
+        .dono{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 25px;
+        }
+
+        .dono-texto{
+            max-width: 600px;
+        }
+        
+                /* MOLDURA PREMIUM */
+        .dono img {
+            width: 220px;
+            border-radius: 6px;
+            border: 3px solid #d4af37; /* dourado */
+            padding: 6px;
+            background-color: #000;
+            box-shadow: 0 0 20px rgba(212,175,55,0.25);
+        }
+        /* HOVER ELEGANTE */
+        .dono img {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .dono img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 35px rgba(212,175,55,0.45);
+        }
+
+        /* =====================
+           RODAPÉ
+           ===================== */
+        footer {
+            background-color: #000;
+            text-align: center;
+            padding: 30px;
+            border-top: 2px solid #d4af37;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 2rem;
+            }
+            .dono {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+
+        /* ===== RESPONSIVO SMARTPHONE ===== */
+@media (max-width: 768px){
+
+    section{
+        padding: 60px 15px;
+    }
+
+    h2{
+        font-size: 2rem;
+    }
+
+    .hero h1{
+        font-size: 2.4rem !important;
+        letter-spacing: 2px !important;
+    }
+
+    .grid{
+        grid-template-columns: 1fr;
+    }
+
+    .feedback{
+        min-width: 260px;
+    }
+
+    .whatsapp{
+        padding: 12px 14px;
+        font-size: 0.9rem;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<!-- BOTÃO WHATSAPP -->
+<a class="whatsapp" 
+   href="https://wa.me/5551997059734?text=Ola%20tudo%20bem?%20Gostaria%20de%20agendar%20um%20corte!"
+   target="_blank">
+   WhatsApp
+</a>
+
+<!-- TOPO -->
+<div class="hero">
+   
+    <!-- Logo -->
+    <img src="LOGO.png" alt="Barbearia Ramos">
+
+    <!-- Nome grande dourado -->
+    <h1 style="
+        font-size:4rem;
+        color:#d4af37;
+        margin-top:20px;
+        letter-spacing:4px;
+        text-shadow: 2px 2px 10px rgba(212,175,55,0.6);
+    ">
+        BARBEARIA RAMOS
+    </h1>
+
+    <!-- Frase -->
+    <p style="color:#d4af37;">
+        Onde tradição, precisão e respeito se encontram.
+        Aqui o corte é raiz, o atendimento é premium
+        e o padrão é alto.
+    </p>
+</div>
+
+<!-- SEÇÃO 1 - SERVIÇOS -->
+<section>
+    <h2>Nossos Serviços</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="masculino.png">
+            <h3>Corte Masculino</h3>
+            <p>R$ 25,00</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1">
+            <h3>Barba e Sobrancelha</h3>
+            <p>R$ 30,00</p>
+        </div>
+
+        <div class="card">
+            <img src="infantil.png">
+            <h3>Corte Infantil</h3>
+            <p>R$ 25,00</p>
+        </div>
+    </div>
+</section>
+
+<!-- SEÇÃO 2 - PRODUTOS -->
+<section>
+    <h2>Produtos</h2>
+
+    <div style="
+        display:flex;
+        flex-wrap:wrap;
+        align-items:center;
+        gap:30px;
+        background:#111;
+        border:2px solid #d4af37;
+        padding:30px;
+    ">
+
+        <!-- Imagem redonda -->
+        <img src="pomadas.png"
+             style="
+                width:180px;
+                height:180px;
+                border-radius:50%;
+                object-fit:cover;
+                border:3px solid #d4af37;
+             ">
+
+        <!-- Informações -->
+        <div>
+            <h3 style="color:#d4af37;">Pomada Profissional</h3>
+            <p>
+                Pomada de alta fixação, acabamento premium,
+                ideal para quem exige estilo e durabilidade.
+            </p>
+            <strong>R$ 25,00</strong>
+        </div>
+
+    </div>
+</section>
+
+<!-- SEÇÃO 3 - AGENDAMENTO -->
+<section>
+    <h2>Agendamento</h2>
+    <div class="agendamento">
+        <select id="dia">
+            <option>Escolha o dia</option>
+            <option>Segunda</option>
+            <option>Terça</option>
+            <option>Quarta</option>
+            <option>Quinta</option>
+            <option>Sexta</option>
+            <option>Sábado</option>
+        </select>
+
+        <select id="hora">
+            <option>Horário</option>
+            <option>09:00</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>13:00</option>
+            <option>14:00</option>
+            <option>15:00</option>
+            <option>16:00</option>
+            <option>17:00</option>
+            <option>18:00</option>
+            <option>19:00</option>
+            <option>20:00</option>
+        </select>
+
+        <select id="servico">
+            <option>Serviço</option>
+            <option>Corte Masculino</option>
+            <option>Barba e Sobrancelha</option>
+            <option>Corte Infantil</option>
+        </select>
+
+        <input type="tel" id="telefone" placeholder="Telefone do cliente">
+
+        <button onclick="enviarAgendamento()">Confirmar Agendamento</button>
+    </div>
+</section>
+
+<!-- SCRIPT DO AGENDAMENTO -->
+<script>
+function enviarAgendamento() {
+    const dia = document.getElementById('dia').value;
+    const hora = document.getElementById('hora').value;
+    const servico = document.getElementById('servico').value;
+    const telefone = document.getElementById('telefone').value;
+
+    const texto = `Agendamento Barbearia Ramos:
+Dia: ${dia}
+Hora: ${hora}
+Serviço: ${servico}
+Telefone: ${telefone}`;
+
+    // Envia para a Barbearia
+    window.open(
+        `https://wa.me/5551997059734?text=${encodeURIComponent(texto)}`,
+        '_blank'
+    );
+
+    // Envia confirmação para o cliente
+    window.open(
+        `https://wa.me/55${telefone}?text=${encodeURIComponent(
+            "Seu agendamento na Barbearia Ramos foi recebido!\n\n" + texto
+        )}`,
+        '_blank'
+    );
+}
+</script>
+
+<!-- SEÇÃO 4 - FEEDBACKS -->
+<section>
+    <h2>O que dizem nossos clientes</h2>
+    <div class="feedback-container">
+        <div class="feedback-track">
+            <!-- 15 feedbacks -->
+            <div class="feedback">⭐⭐⭐⭐⭐<br><strong>Lucas Almeida</strong><br>Corte impecável, ambiente organizado e atendimento de respeito.</div>
+
+<div class="feedback">⭐⭐⭐⭐⭐<br><strong>Rafael Nunes</strong><br>Padrão alto do início ao fim. Virei cliente fixo.</div>
+
+<div class="feedback">⭐⭐⭐⭐⭐<br><strong>Bruno Martins</strong><br>Barba perfeita, sem pressa e com técnica.</div>
+
+<div class="feedback">⭐⭐⭐⭐⭐<br><strong>Diego Costa</strong><br>Melhor barbearia da região, sem comparação.</div>
+
+<div class="feedback">⭐⭐⭐⭐⭐<br><strong>Felipe Rocha</strong><br>Preço justo pelo nível de qualidade entregue.</div>
+
+<div class="feedback">⭐⭐⭐⭐⭐<br><strong>André Pacheco</strong><br>Ambiente raiz e profissionais de verdade.</div>
+
+<div class="feedback">⭐⭐⭐⭐⭐<br><strong>Marcos Silveira</strong><br>Atendimento diferenciado, recomendo demais.</div>
+
+<div class="feedback">⭐⭐⭐⭐⭐<br><strong>Thiago Moreira</strong><br>Trabalho limpo e extremamente profissional.</div>
+
+<div class="feedback">⭐⭐⭐⭐⭐<br><strong>Guilherme Santos</strong><br>Aqui o cliente é tratado com respeito.</div>
+
+<div class="feedback">⭐⭐⭐⭐⭐<br><strong>Leonardo Farias</strong><br>Experiência premium do começo ao fim.</div>
+
+<div class="feedback">⭐⭐⭐⭐⭐<br><strong>Eduardo Lima</strong><br>Não troco mais de barbearia.</div>
+
+<div class="feedback">⭐⭐⭐⭐⭐<br><strong>Rodrigo Teixeira</strong><br>Qualidade acima da média.</div>
+
+<div class="feedback">⭐⭐⭐⭐⭐<br><strong>Alexandre Pinto</strong><br>Barbearia de alto nível.</div>
+
+<div class="feedback">⭐⭐⭐⭐⭐<br><strong>Vinícius Araujo</strong><br>Excelente atendimento e técnica.</div>
+
+<div class="feedback">⭐⭐⭐⭐⭐<br><strong>Caio Freitas</strong><br>Padrão profissional de verdade.</div>
+        </div>
+    </div>
+</section>
+
+<!-- SEÇÃO 5 - DONO -->
+<section>
+    <h2>Quem está por trás da Ramos</h2>
+
+    <div class="dono">
+        <!-- Imagem do dono (mantém tamanho) -->
+        <img src="barbeiro.png" alt="Dono da Barbearia">
+
+        <!-- Texto à direita -->
+        <div class="dono-texto">
+            <p>
+                Muito prazer, sou o fundador da Barbearia Ramos.
+                Cada cliente que entra aqui recebe o mesmo padrão
+                que eu exigiria para mim: respeito, técnica e excelência.
+            </p>
+
+            <p>
+                Aqui não entregamos apenas um corte.
+                Entregamos identidade, postura e presença.
+            </p>
+
+            <strong style="color:#d4af37;">
+                Barbearia Ramos — tradição, atitude e padrão alto.
+            </strong>
+        </div>
+    </div>
+</section>
+
+<!-- SEÇÃO 6 - INSTAGRAM -->
+<section style="text-align:center;">
+    <h2>Instagram</h2>
+    <a href="https://www.instagram.com/barbeariaramos.canoas/" target="_blank">
+        <img src="logo-ramos.png" width="120">
+    </a>
+</section>
+
+<!-- SEÇÃO 7 - MAPS -->
+<section style="text-align:center;">
+    <h2>Como chegar</h2>
+    <a href="https://www.google.com/maps/search/Rua+Dona+Maria+Isabel,+52,+Canoas" 
+       target="_blank">
+       Abrir no Google Maps
+    </a>
+</section>
+
+<!-- RODAPÉ -->
+<footer>
+    <strong>Barbearia Ramos</strong><br>
+    Rua Dona Maria Isabel, 52, Harmonia, Canoas
+</footer>
+
+</body>
+</html>
